@@ -1,0 +1,55 @@
+{
+  "_说明": "gate_check.py 的判定阈值。改这里不用改代码。FAIL 会阻止进入 Audited，WARN 需要人工判断是否接受。",
+  "min_words": 1300,
+  "max_dash_per_para": 1,
+  "max_dash_per_1000": 8,
+  "max_colon_per_para": 2,
+  "max_short_para_run": 8,
+  "short_para_chars": 12,
+  "min_para_cv": 0.35,
+  "jargon_per_chapter": 1,
+  "parallel_min_len": 6,
+  "parallel_warn_count": 3,
+  "ending_min_quotes_para_chars": 80,
+  "ending_ban": "(?:陷入(?:了)?沉思|接下来(?:会发生|该)什么|一切(?:才)?刚刚开始|未来可期|故事还在继续)",
+  "banned_phrases": [
+    {
+      "name": "不是X是Y",
+      "pattern": "不是[^。！？\\n]{0,18}?[，,]?\\s*(?:而是|却是|偏偏是)",
+      "level": "fail"
+    },
+    {
+      "name": "章节编号自指",
+      "pattern": "(?:第\\s*[0-9０-９一二三四五六七八九十百零两]+\\s*[章回]|第\\s*[0-9]+\\s*[章回]|本章|这章|这一章|这一章节|上章|上一章|前章|前一章|下章|下一章|前几章|后几章|后面几章|写到第|写到这里|写到这儿|章节编号)",
+      "level": "fail",
+      "note": "正文全域零容忍：叙述、旁白、对话、心理、系统面板都不许拿本书章节编号做参照。人物讨论原作小说的章节属例外，需开 --allow-work-chapter 才降级为提示。"
+    },
+    {
+      "name": "AI套话收尾",
+      "pattern": "(?:这一切[，,]?才?刚刚开始|属于他的(?:故事|时代)|命运的齿轮|而这[，,]?仅仅是个开始)",
+      "level": "fail"
+    },
+    {
+      "name": "空泛总结词",
+      "pattern": "(?:综上所述|总而言之|值得注意的是|不难看出|由此可见|毋庸置疑|值得一提的是)",
+      "level": "fail"
+    },
+    {
+      "name": "模板连接词",
+      "pattern": "(?:与此同时|一方面.{0,30}?另一方面)",
+      "level": "warn"
+    },
+    {
+      "name": "学术黑话",
+      "pattern": "(?:褶皱|拓扑|熵增|范式|锚点|闭环|颗粒度|底层逻辑|元叙事)",
+      "level": "warn"
+    },
+    {
+      "name": "过度模糊时间",
+      "pattern": "(?:过了一会儿|没多久|不久之后|不知过了多久)",
+      "level": "warn"
+    }
+  ],
+  "parallel_para_pairs": 3,
+  "_version": "1.1.0"
+}

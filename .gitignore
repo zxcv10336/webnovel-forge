@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.env
+*.log
+*.tmp
+references/story-state/chapters/ch*.md
+references/story-state/characters/*.md
+!references/story-state/characters/_template.md
+!references/story-state/characters/_index.md
