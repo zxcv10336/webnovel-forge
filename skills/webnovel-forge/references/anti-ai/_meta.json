@@ -1,9 +1,9 @@
 {
-  "version": "1.6.2",
-  "last_updated": "2026-12-11",
-  "source": "联网更新2026-12-11：中国作家网《我们如何阻止AI文》(2026-12-04)、澎湃/经济观察报《网文作者困在AI味里》(2026-07)、StoryScope(arXiv:2604.03136)、番茄小说低质治理公告(2026-02/05/08/10)、社科院语言所AI味学理分析(2026-07)",
-  "rules_count": 41,
-  "patterns_count": 36,
+  "version": "1.7.0",
+  "last_updated": "2026-12-23",
+  "source": "联网更新2026-12-23：番茄小说网作家课堂文字&排版系列（2026-11-04/09/11）+《番茄短故事创作修改指南》(2026-12-19)+2026年10月低质治理公告点名自查教材",
+  "rules_count": 45,
+  "patterns_count": 40,
   "update_method": "scripts/update_anti_ai.py",
-  "backup": "references/anti-ai/.backup/20261211"
+  "backup": "/runtime/user_skills/webnovel-forge/references/anti-ai/.backup/20261223"
 }

@@ -52,6 +52,8 @@ DEFAULT = {
     "parallel_warn_count": 3,
     "parallel_para_pairs": 3,
     "jargon_per_chapter": 1,
+    "max_dialogue_run": 4,
+    "max_sequence_starts": 3,
 }
 
 
@@ -239,6 +241,47 @@ def check_parallel(paras, rules, rep):
         rep.add("PASS", "对偶密度", f"等长相邻分句 {total_pairs} 处，无成段堆叠")
 
 
+def check_dialogue_pile(paras, rules, rep):
+    """短对话堆砌：连续多段都是一句引号对白，中间没有动作/场景（番茄作家课堂官方口径）。
+
+    例外不判：系统面板、念信/读纸条、短信弹幕、喊口号 —— 这些本身长段落、
+    或带「】」「：」等非对白标记，天然不会连成一片纯对白短段。
+    """
+    import re as _re
+    limit = rules.get("max_dialogue_run", 4)
+    run, best, at = 0, 0, 0
+    for i, p in enumerate(paras):
+        one_line_dialogue = (
+            QUOTE_OPEN in p
+            and count_cjk(p) <= 30
+            and (p.count("“") == 1 or (p.count('"') == 2 and "“" not in p))
+            and not _re.search(r"(?:系统|面板|提示|任务|奖励|【|】|：)", p)
+        )
+        if one_line_dialogue:
+            run += 1
+            if run > best:
+                best, at = run, i - run + 2
+        else:
+            run = 0
+    if best > limit:
+        rep.add("WARN", "短对话堆砌", f"连续 {best} 个单句对白段（第 {at} 段起），上限 {limit}；中间要穿插动作、神态或场景")
+    else:
+        rep.add("PASS", "短对话节奏", f"最长连续单句对白 {best}")
+
+
+def check_sequence_starts(paras, rules, rep):
+    """流水账连接词：段落以「接着/然后/后来/随后/紧接着」起头，串场式叙述。"""
+    import re as _re
+    limit = rules.get("max_sequence_starts", 3)
+    pat = _re.compile(r"^\s*(?:接着|然后|后来|随后|紧接着|再后来|之后)")
+    hits = [(i + 1, p[:12]) for i, p in enumerate(paras) if pat.match(p)]
+    if len(hits) > limit:
+        samples = " / ".join(f"第{i}段「{t}…」" for i, t in hits[:3])
+        rep.add("WARN", "流水账连接词", f"{len(hits)} 段以接着/然后/后来起头（上限 {limit}）：{samples}")
+    else:
+        rep.add("PASS", "流水账连接词", f"{len(hits)} 段，可接受")
+
+
 def collect_numbers(text, rep):
     text_nums = re.findall(r"[一二三四五六七八九十百千万两0-9]+(?:个|名|人|字|天|年|月|日|时|分|块|块钱|次|遍|岁|层|楼|页|遍|步|公里|米|斤)", text)
     if not text_nums:
@@ -295,6 +338,8 @@ def main():
     check_banned(body, rules, rep, args.allow_work_chapter)
     check_punctuation(paras, rules, rep, cjk)
     check_short_run(paras, rules, rep)
+    check_dialogue_pile(paras, rules, rep)
+    check_sequence_starts(paras, rules, rep)
     check_para_cv(paras, rules, rep)
     check_ending(paras, rules, rep, body)
     check_parallel(paras, rules, rep)

@@ -146,5 +146,5 @@ edict 要求标题/备注"只允许自己概括的中文描述，严禁粘贴原
 - **`quality-loop.md`** ＝ `Audited` 阶段的判据补充（4 信号 + 行动决策）。
 - **`../novel-writing-redlines/SKILL.md`** ＝ 刑部判据（红线一至十二）。
 - **`../methods/`（写作方法库）** ＝ 贯穿判据：中书选卡、门下第 7 项审卡、兵部照卡写、刑部按卡验收。`method_pick.py` 负责检索，`edict_flow.py methods` 负责留痕。
-- **`../anti-ai/rules.md` + `patterns.md`** ＝ 刑部判据（S01-S41 / P01-P36）。
+- **`../anti-ai/rules.md` + `patterns.md`** ＝ 刑部判据（S01-S45 / P01-P40，另加 platform-tutorials.md 的 T01-T24 验收清单）。
 - **`gate_check.py`** ＝ 刑部里能机器判的那部分，把"我觉得还行"换成计数。
