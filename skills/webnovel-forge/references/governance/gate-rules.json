@@ -45,13 +45,23 @@
       "level": "warn"
     },
     {
+      "name": "职场黑话",
+      "pattern": "(?:赋能|抓手|组合拳|拉通|反哺|护城河|方法论沉淀)",
+      "level": "warn"
+    },
+    {
+      "name": "政策腔拔高",
+      "pattern": "(?:这?不[仅只]是[^。！？\\n]{0,20}更是|以[^。！？\\n]{0,8}为抓手|随着[^。！？\\n]{0,14}(?:发展|推进|深入))",
+      "level": "warn"
+    },
+    {
       "name": "过度模糊时间",
       "pattern": "(?:过了一会儿|没多久|不久之后|不知过了多久)",
       "level": "warn"
     }
   ],
   "parallel_para_pairs": 3,
-  "_version": "1.2.0",
+  "_version": "1.3.0",
   "max_dialogue_run": 4,
   "max_sequence_starts": 3
 }

@@ -1,9 +1,9 @@
 {
-  "version": "1.7.0",
-  "last_updated": "2026-12-23",
-  "source": "联网更新2026-12-23：番茄小说网作家课堂文字&排版系列（2026-11-04/09/11）+《番茄短故事创作修改指南》(2026-12-19)+2026年10月低质治理公告点名自查教材",
-  "rules_count": 45,
-  "patterns_count": 40,
+  "version": "1.8.0",
+  "last_updated": "2026-12-25",
+  "source": "联网更新2026-12-25：番茄《2026年11月账号违规处罚公告》(2026-12-10)/《内容生态治理升级措施公告》(2026-08-26)/《作品签约标准说明》(2026-09)+中文AI写作35模式清单(编辑视角)",
+  "rules_count": 50,
+  "patterns_count": 43,
   "update_method": "scripts/update_anti_ai.py",
-  "backup": "/runtime/user_skills/webnovel-forge/references/anti-ai/.backup/20261223"
+  "backup": "/runtime/user_skills/webnovel-forge/references/anti-ai/.backup/20261225"
 }
