@@ -252,9 +252,9 @@ def check_dialogue_pile(paras, rules, rep):
     run, best, at = 0, 0, 0
     for i, p in enumerate(paras):
         one_line_dialogue = (
-            QUOTE_OPEN in p
+            (QUOTE_OPEN in p or '"' in p)
             and count_cjk(p) <= 30
-            and (p.count("“") == 1 or (p.count('"') == 2 and "“" not in p))
+            and (p.count(QUOTE_OPEN) == 1 or (p.count('"') == 2 and QUOTE_OPEN not in p))
             and not _re.search(r"(?:系统|面板|提示|任务|奖励|【|】|：)", p)
         )
         if one_line_dialogue:
